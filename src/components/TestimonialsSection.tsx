@@ -120,6 +120,28 @@ const testimonials: TestimonialItem[] = [
     socialLinks: { linkedin: 'https://linkedin.com', github: 'https://github.com' },
     glow: 'orange',
     position: { right: '2%', bottom: '15%', rotate: '4deg' }
+  },
+  {
+    id: 14,
+    name: 'Lil Vin',
+    username: 'Lilvin999',
+    image: '/images/lilvin.jpg',
+    bio: 'Recording Artist. Exceptional visual storytelling and creative depth. Kanishka brought pure fire to our visual release.',
+    stats: { following: 310, followers: 18500, posts: 240 },
+    socialLinks: { twitter: 'https://twitter.com' },
+    glow: 'blue',
+    position: { left: '25%', bottom: '8%', rotate: '-6deg' }
+  },
+  {
+    id: 15,
+    name: 'AJ Leon',
+    username: 'AJLeon',
+    image: '/images/ajleon.jpg',
+    bio: 'Music Artist & Producer. The energy, grading, and framing were next level. An unforgettable production experience.',
+    stats: { following: 245, followers: 21000, posts: 380 },
+    socialLinks: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com' },
+    glow: 'purple',
+    position: { right: '25%', bottom: '8%', rotate: '6deg' }
   }
 ];
 
@@ -211,10 +233,10 @@ export const TestimonialsSection = () => {
           opacity: 0,
           scale: 0.45,
           x: (i) => {
-            return i % 2 === 0 ? -150 : 150;
+            return testimonials[i]?.position.left ? -150 : 150;
           },
           y: (i) => {
-            return i < 6 ? -100 : 100;
+            return testimonials[i]?.position.top ? -100 : 100;
           },
           rotation: (i) => {
             const targetRot = parseFloat(testimonials[i].position.rotate.replace('deg', '')) || 0;

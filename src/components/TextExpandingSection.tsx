@@ -29,7 +29,7 @@ const splitText = (text: string, className: string) => {
 // Cache to store fetched YouTube titles so re-renders are instant
 const youtubeMetadataCache: Record<string, { title: string; author: string }> = {};
 
-export type YouTubeLinkItem = string | { url: string; title?: string; description?: string; tags?: string[] };
+export type YouTubeLinkItem = string | { url: string; title?: string; description?: string; tags?: string[]; src?: string };
 
 const getYouTubeVideoId = (url: string): string | null => {
     const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
@@ -81,12 +81,13 @@ const useYouTubeVideos = (links: YouTubeLinkItem[]) => {
         const url = typeof item === "string" ? item : item.url;
         const customTitle = typeof item === "object" ? item.title : undefined;
         const customDescription = typeof item === "object" ? item.description : undefined;
+        const customSrc = typeof item === "object" ? item.src : undefined;
         const tags = typeof item === "object" ? item.tags : undefined;
         const videoId = getYouTubeVideoId(url);
         const cached = videoId ? metadata[videoId] : undefined;
 
         return {
-            src: videoId ? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg` : downloadImg,
+            src: customSrc || (videoId ? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg` : downloadImg),
             title: customTitle || cached?.title || "Loading Video...",
             description: customDescription || cached?.author || "YouTube Video",
             youtubeUrl: url,
@@ -107,10 +108,23 @@ const youtubeLinks: YouTubeLinkItem[] = [
         url: "https://youtu.be/yJQf2qDC8Nk?si=suKGj77i0q6jHg8Z",
         tags: ["Director", "DOP"]
     },
-    
     {
         url: "https://youtu.be/6HFdc6RPH3M?si=foBBhz9xV5I1DKD9",
         tags: ["Director", "DOP"]
+    },
+    {
+        url: "https://youtu.be/j-eMLWIFGSo?si=EOSJXOGgKfIqS4cY",
+        title: "AJ Leon X @lilvin999 - [ Close Remix ] OMV",
+        description: "AJ Leon • Official Video",
+        tags: ["Director", "Editor", "Colorist"],
+        src: "https://img.youtube.com/vi/j-eMLWIFGSo/sddefault.jpg",
+    },
+    {
+        url: "https://youtu.be/t5T9zWZ4K3M?si=1yrvLny2Y6Gk28pQ",
+        title: "Neef 777 - Ragini ( රාගීනී ) Prod @JensRoger1 | O.M.V",
+        description: "Neef 777 • Official Video",
+        tags: ["Director", "Editor", "Colorist"],
+        src: "https://img.youtube.com/vi/t5T9zWZ4K3M/maxresdefault.jpg",
     },
     {
         url: "https://youtu.be/tCut7MoIEq8?si=k6VWsy87fM-_Y37h",
@@ -362,7 +376,7 @@ export const TextExpandingSection = () => {
                         <PerspectiveCarousel
                             items={items}
                             loop={true}
-                            defaultActiveIndex={Math.floor(items.length / 2)}
+                            defaultActiveIndex={3}
                             slideWidth={slideSize}
                             rotationStep={30}
                             aspectClassName="aspect-[3/4.4] xs:aspect-[3/4.2] sm:aspect-[3/4]"
@@ -475,7 +489,7 @@ export const TextExpandingSection = () => {
                     <PerspectiveCarousel
                         items={items}
                         loop={true}
-                        defaultActiveIndex={Math.floor(items.length / 2)}
+                        defaultActiveIndex={3}
                         slideWidth={slideSize}
                         rotationStep={30}
                         aspectClassName="aspect-[3/4.4] xs:aspect-[3/4.2] sm:aspect-[3/4]"

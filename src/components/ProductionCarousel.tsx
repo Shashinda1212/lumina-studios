@@ -7,6 +7,7 @@ interface ProductionItem {
   title: string;
   subtitle: string;
   image: string;
+  imagePosition?: string;
   year: string;
   tags: string[];
   link: string; // Direct external link
@@ -128,6 +129,24 @@ const photography: ProductionItem[] = [
 
 const melody: ProductionItem[] = [
   {
+    id: 'me-6',
+    title: 'Mayavi ( මායාවී ) - Official Music Video - Chainzaw ft Suwahas prod. [ @BawwahBeatz ]',
+    subtitle: 'CHAINZAW • Official Video',
+    image: 'https://img.youtube.com/vi/8PtvuwcO_do/maxresdefault.jpg',
+    year: '2026',
+    tags: ['Director', 'DOP', 'Editor', 'Colorist'],
+    link: 'https://youtu.be/8PtvuwcO_do?si=oPurj15iRjrMr127',
+  },
+  {
+    id: 'me-5',
+    title: 'Neef 777 - Ragini ( රාගීනී ) Prod @JensRoger1 | O.M.V',
+    subtitle: 'Neef 777 • Official Video',
+    image: 'https://img.youtube.com/vi/t5T9zWZ4K3M/maxresdefault.jpg',
+    year: '2026',
+    tags: ['Director', 'Editor', 'Colorist'],
+    link: 'https://youtu.be/t5T9zWZ4K3M?si=-muTGUM9qTgkjGj_',
+  },
+  {
     id: 'me-4',
     title: 'Vishy Dissanayake x Jayss - Mage Heena Gane "මගේ හීන ගානේ" (Official Music Video)',
     subtitle: 'Vishy Dissanayake x Jayss • Official Video',
@@ -142,7 +161,7 @@ const melody: ProductionItem[] = [
     subtitle: 'Pasindu Liyanaarachchi • Official Video',
     image: 'https://img.youtube.com/vi/Hx3FZUDUXVA/maxresdefault.jpg',
     year: '2026',
-    tags: ['Director', 'DOP'],
+    tags: ['DOP'],
     link: 'https://youtu.be/Hx3FZUDUXVA?si=SUFiy-y1vVsqSjfU',
   },
   {
@@ -166,6 +185,24 @@ const melody: ProductionItem[] = [
 ];
 
 const hiphop: ProductionItem[] = [
+  {
+    id: 'hh-6',
+    title: 'NEGOMBO to COLOMBO [ මීගමුව සිට කොළඹට ] Official Music Video - Zombi Flame x Brootes',
+    subtitle: 'Zombi Flame • Official Video',
+    image: 'https://img.youtube.com/vi/EjZ_vAp_bUQ/maxresdefault.jpg',
+    year: '2026',
+    tags: ['Director', 'DOP', 'Editor', 'Colorist'],
+    link: 'https://youtu.be/EjZ_vAp_bUQ?si=VeEVQYoiETU_QDif',
+  },
+  {
+    id: 'hh-0',
+    title: 'AJ Leon X @lilvin999 - [ Close Remix ] OMV',
+    subtitle: 'AJ Leon • Official Video',
+    image: 'https://img.youtube.com/vi/j-eMLWIFGSo/sddefault.jpg',
+    year: '2026',
+    tags: ['Director', 'Editor', 'Colorist'],
+    link: 'https://youtu.be/j-eMLWIFGSo?si=EOSJXOGgKfIqS4cY',
+  },
   {
     id: 'hh-1',
     title: 'Ramesses Reezy - ARAMUNA | Official M/V',
@@ -202,10 +239,32 @@ const hiphop: ProductionItem[] = [
     tags: ['DOP'],
     link: 'https://youtu.be/tCut7MoIEq8?si=k6VWsy87fM-_Y37h',
   },
-  
 ];
 
-type CategoryType = 'Melody' | 'Hiphop' | 'Short Films' | 'Photography';
+const photoshoots: ProductionItem[] = [
+  {
+    id: 'ps-1',
+    title: 'Editorial Portrait Series',
+    subtitle: 'KV Photography • Pinterest',
+    image: '/images/photoshoots/IMG-20261217-WA0007.jpg.jpeg',
+    imagePosition: 'object-center',
+    year: '2026',
+    tags: ['Photography', 'Portrait'],
+    link: 'https://www.pinterest.com/Film_By_kv/',
+  },
+  {
+    id: 'ps-2',
+    title: 'Dusk Beach Series',
+    subtitle: 'KV Photography • Pinterest',
+    image: '/images/photoshoots/IMG-20261217-WA0008.jpg.jpeg',
+    imagePosition: 'object-[center_65%]',
+    year: '2026',
+    tags: ['Photography', 'Colorist'],
+    link: 'https://www.pinterest.com/Film_By_kv/',
+  },
+];
+
+type CategoryType = 'Melody' | 'Hiphop' | 'Photoshoots' | 'Short Films' | 'Photography';
 
 export const ProductionCarousel = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryType>('Melody');
@@ -218,6 +277,8 @@ export const ProductionCarousel = () => {
         return melody;
       case 'Hiphop':
         return hiphop;
+      case 'Photoshoots':
+        return photoshoots;
       case 'Short Films':
         return shortFilms;
       case 'Photography':
@@ -274,7 +335,7 @@ export const ProductionCarousel = () => {
 
         {/* Categories Tab Selector */}
         <div className="flex flex-wrap gap-3 border-b border-white/5 pb-6 mb-8">
-          {(['Melody', 'Hiphop'/*, 'Short Films', 'Photography'*/] as CategoryType[]).map((category) => {
+          {(['Melody', 'Hiphop', 'Photoshoots'/*, 'Short Films', 'Photography'*/] as CategoryType[]).map((category) => {
             const isActive = activeCategory === category;
             return (
               <button
@@ -293,7 +354,7 @@ export const ProductionCarousel = () => {
                 }`}
               >
                 {category === 'Short Films' && <Video className="w-4 h-4" />}
-                {category === 'Photography' && <Camera className="w-4 h-4" />}
+                {(category === 'Photography' || category === 'Photoshoots') && <Camera className="w-4 h-4" />}
                 {category === 'Melody' && <Music className="w-4 h-4" />}
                 {category === 'Hiphop' && <Mic className="w-4 h-4" />}
                 {category}
@@ -320,7 +381,7 @@ export const ProductionCarousel = () => {
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full h-full object-cover object-center transform-gpu scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
+                className={`w-full h-full object-cover ${item.imagePosition ?? 'object-center'} transform-gpu scale-100 group-hover:scale-105 transition-transform duration-700 ease-out`}
                 loading="lazy"
               />
 
@@ -328,7 +389,7 @@ export const ProductionCarousel = () => {
               <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-black/10 transition-opacity duration-300" />
 
               {/* Tag Overlays */}
-              <div className="absolute top-4 left-4 flex gap-2 z-20">
+              <div className="absolute top-4 left-4 right-4 flex flex-wrap gap-1.5 z-20">
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
@@ -342,7 +403,7 @@ export const ProductionCarousel = () => {
               {/* Play / View Hover Action Button (Using GPU accelerated properties) */}
               <div className="absolute inset-0 flex items-center justify-center z-20">
                 <div className="w-14 h-14 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 ease-out transform-gpu shadow-xl">
-                  {activeCategory === 'Photography' ? (
+                  {activeCategory === 'Photography' || activeCategory === 'Photoshoots' ? (
                     <Eye className="w-6 h-6" />
                   ) : (
                     <Play className="w-6 h-6 fill-white ml-0.5" />
